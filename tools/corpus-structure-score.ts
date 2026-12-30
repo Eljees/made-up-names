@@ -1,4 +1,5 @@
 import { resolve } from "node:path";
+import { parseCliInteger } from "./cli-integer.js";
 
 export const CORPUS_STRUCTURE_CATEGORIES = [
   "culture",
@@ -30,22 +31,6 @@ export function toSkeleton(name: string): string {
     .filter((char) => /\p{L}/u.test(char))
     .map((char) => (isVowel(char) ? "V" : "C"))
     .join("");
-}
-
-function parsePositiveInt(value: string, label: string): number {
-  const parsed = Number.parseInt(value, 10);
-  if (!Number.isFinite(parsed) || parsed <= 0) {
-    throw new Error(`${label} must be a positive integer.`);
-  }
-  return parsed;
-}
-
-function parseSeed(value: string): number {
-  const parsed = Number.parseInt(value, 10);
-  if (!Number.isFinite(parsed)) {
-    throw new Error("seed must be an integer.");
-  }
-  return parsed;
 }
 
 export function ngramCounts(strings: string[], n: number): Map<string, number> {
@@ -178,7 +163,9 @@ export function parseCorpusStructureCliArgs(
     corpusPath,
     culture,
     category: categoryInput as CorpusStructureCategory,
-    count: countInput ? parsePositiveInt(countInput, "count") : 500,
-    seed: seedInput ? parseSeed(seedInput) : Date.now(),
+    count:
+      countInput === undefined ? 500 : parseCliInteger(countInput, "count"),
+    seed:
+      seedInput === undefined ? Date.now() : parseCliInteger(seedInput, "seed"),
   };
 }

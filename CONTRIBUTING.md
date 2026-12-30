@@ -47,6 +47,11 @@ npm run generate:names -- fantasy town 20
 npm run report:culture-quality -- "forest dweller"
 ```
 
+Counts and seeds are safe decimal integers. Counts must be positive; seeds
+may be zero or negative. Surrounding whitespace, a leading sign, and leading
+zeros are allowed. Omit an argument to use its default; empty strings,
+fractions, exponents, and trailing text are rejected.
+
 The research corpora those scripts compare against live in `src/research/`, one
 `<culture-slug>-corpus.json` per culture with a matching `.md` documenting where
 the corpus came from. If you change a culture's patterns, run
